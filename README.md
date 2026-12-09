@@ -1,1 +1,2 @@
 # educacion-finanzas
+Capital Seguro
