@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Seguro — Educación Financiera e Inversión Responsable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00629B;
+      --primary-dark: #004B7A;
+      --primary-deep: #003559;
+      --primary-tint: #E4F2FA;
+      --primary-tint-hover: #CEE6F5;
+      --accent-orange: #E86C24;
+      --accent-green: #147D55;
+      --accent-green-bg: #E6F5EE;
+      --accent-red: #C82838;
+      --accent-red-bg: #FCEAEA;
+      --accent-amber: #B45309;
+      --accent-amber-bg: #FEF3C7;
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F4F8FB;
+      --text-main: #102A43;
+      --text-body: #334E68;
+      --text-muted: #627D98;
+      --border: #D9E2EC;
+      --border-strong: #00629B;
+      --shadow-sm: 0 2px 8px rgba(0, 53, 89, 0.06);
+      --shadow-md: 0 8px 24px rgba(0, 53, 89, 0.10);
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= HEADER & NAVIGATION ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: 12px 12px;
+      grid-template-rows: 12px 12px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark span:nth-child(1) { background: transparent; }
+    .brand-mark span:nth-child(2) { background: var(--accent-green); border-radius: 2px; }
+    .brand-mark span:nth-child(3) {
+      position: relative;
+    }
+    .brand-mark span:nth-child(3)::before,
+    .brand-mark span:nth-child(3)::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 0;
+      width: 12px;
+      height: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    .brand-mark span:nth-child(3)::before { transform: rotate(45deg); }
+    .brand-mark span:nth-child(3)::after { transform: rotate(-45deg); }
+    .brand-mark span:nth-child(4) { background: var(--accent-orange); border-radius: 50%; }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline-nav {
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline-nav:hover, .btn-outline-nav.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .menu-toggle {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Secondary Desktop/Tablet Subnav */
+    .subnav-bar {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .subnav-bar::-webkit-scrollbar { display: none; }
+
+    .subnav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .subnav-link {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .subnav-link:hover {
+      color: var(--primary);
+    }
+
+    .subnav-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Slide-down Drawer Menu */
+    .drawer-menu {
+      display: none;
+      background: #FFFFFF;
+      border-bottom: 2px solid var(--primary);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+    }
+
+    .drawer-menu.open {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .drawer-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .drawer-col h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-list button {
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .drawer-list button:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* ================= PAGE ROUTER SYSTEM ================= */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HOME: HERO SLIDER ================= */
+    .hero-section {
+      background: linear-gradient(180deg, #00639C 0%, #004A78 100%);
+      color: #FFFFFF;
+      padding: 36px 20px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #DCEEFB;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.5vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    .hero-visual-box {
+      position: relative;
+      background: #EBF5FB;
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 25, 45, 0.28);
+    }
+
+    .hero-graphic {
+      width: 100%;
+      height: 250px;
+      display: block;
+    }
+
+    .hero-overlay-card {
+      position: relative;
+      margin-top: -54px;
+      margin-left: 14px;
+      margin-right: 14px;
+      background: #005C94;
+      border: 2px solid #FFFFFF;
+      padding: 20px 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-overlay-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.38;
+      max-width: 640px;
+    }
+
+    .btn-white-solid {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      border: none;
+      padding: 11px 20px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-white-solid:hover {
+      background: #F0F7FC;
+      transform: translateY(-1px);
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      padding: 0 14px;
+    }
+
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 auto;
+    }
+
+    .hero-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.45);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hero-dot.active {
+      background: var(--accent-orange);
+      transform: scale(1.15);
+    }
+
+    .hero-next-btn {
+      background: #005285;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= HOME: ESTE MES DESTACAMOS ================= */
+    .featured-section {
+      padding: 52px 20px;
+      background: #FFFFFF;
+      text-align: center;
+    }
+
+    .section-serif-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem);
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-bottom: 12px;
+    }
+
+    .link-line-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 32px;
+    }
+
+    .link-line-cta::before {
+      content: '';
+      display: inline-block;
+      width: 28px;
+      height: 1.5px;
+      background: var(--primary);
+    }
+
+    .featured-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      text-align: left;
+    }
+
+    .featured-card {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .featured-card-img {
+      height: 175px;
+      width: 100%;
+      background: var(--primary-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .featured-card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .featured-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .featured-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      color: var(--primary-deep);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .featured-card p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .card-read-more {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ================= HOME: HERRAMIENTAS (IMAGE 2 STYLE) ================= */
+    .tools-home-section {
+      padding: 48px 20px 60px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .tools-home-layout {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .tools-home-layout {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+    }
+
+    .kicker-upper {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .tools-intro h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.8vw, 2.45rem);
+      color: var(--primary-deep);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .tools-intro p {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .line-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-top: 10px;
+    }
+
+    .line-label::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .framed-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .framed-tool-card {
+      background: #FFFFFF;
+      border-top: 6px solid var(--primary);
+      border-left: 6px solid var(--primary);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 26px 22px;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .framed-tool-card:hover {
+      background: var(--primary-tint);
+      transform: translateY(-2px);
+    }
+
+    .framed-tool-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .framed-tool-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .framed-tool-card span {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= HOME: TEMAS (IMAGE 3 STYLE) ================= */
+    .topics-blue-section {
+      background: linear-gradient(160deg, #0066A1 0%, #004E7C 100%);
+      color: #FFFFFF;
+      padding: 54px 20px 64px;
+    }
+
+    .topics-kicker-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .topics-kicker-bar::before {
+      content: '';
+      width: 3px;
+      height: 18px;
+      background: var(--accent-orange);
+      display: inline-block;
+    }
+
+    .topics-blue-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      line-height: 1.2;
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .topic-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .topic-rect-btn {
+      background: var(--primary-tint);
+      color: var(--primary-dark);
+      border: none;
+      padding: 18px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .topic-rect-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-all-categories {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1.5px solid #FFFFFF;
+      background: transparent;
+      color: #FFFFFF;
+      padding: 15px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 280px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-all-categories:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* ================= SUBPAGES: HEADER & BREADCRUMB ================= */
+    .subpage-banner {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .breadcrumb button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+    }
+
+    .breadcrumb button:hover {
+      text-decoration: underline;
+    }
+
+    .subpage-banner h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
+      color: var(--primary-deep);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .subpage-banner p {
+      font-size: 1.02rem;
+      color: var(--text-body);
+      max-width: 760px;
+    }
+
+    /* ================= CONTENT BLOCKS & CARDS ================= */
+    .page-body {
+      padding: 40px 20px 64px;
+    }
+
+    .topic-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topic-tab-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 15px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-tab-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .topic-tab-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 880px) {
+      .article-layout {
+        grid-template-columns: 1.55fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .article-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .article-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--primary-deep);
+      margin-bottom: 12px;
+    }
+
+    .article-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 18px 0 8px;
+    }
+
+    .article-card p {
+      color: var(--text-body);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .clean-list li {
+      padding-left: 22px;
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--text-body);
+    }
+
+    .clean-list li::before {
+      content: '▪';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-size: 1.1rem;
+      line-height: 1.3;
+    }
+
+    .callout-box {
+      background: var(--primary-tint);
+      border-left: 4px solid var(--primary);
+      padding: 16px 18px;
+      margin: 18px 0;
+      font-size: 0.93rem;
+      color: var(--primary-deep);
+    }
+
+    .callout-box.warning {
+      background: var(--accent-amber-bg);
+      border-left-color: var(--accent-amber);
+      color: #78350F;
+    }
+
+    .callout-box.danger {
+      background: var(--accent-red-bg);
+      border-left-color: var(--accent-red);
+      color: #7F1D1D;
+    }
+
+    .sidebar-widget {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .sidebar-widget h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--primary-deep);
+      margin-bottom: 10px;
+    }
+
+    /* ================= INTERACTIVE TOOLS STYLES ================= */
+    .tool-panel {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tool-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tool-panel-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--primary-deep);
+    }
+
+    .badge-soles {
+      background: var(--primary-tint);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 3px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .calc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .control-group {
+      margin-bottom: 18px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .control-value {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .result-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+
+    .metric-box.highlight {
+      background: var(--primary-tint);
+      border-color: var(--primary);
+    }
+
+    .metric-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-deep);
+    }
+
+    /* Fraud Simulator */
+    .fraud-case-card {
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .fraud-msg-bubble {
+      background: #FFFFFF;
+      border-left: 4px solid var(--accent-orange);
+      padding: 14px 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 12px 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-choice {
+      border: 1.5px solid var(--primary);
+      background: #FFFFFF;
+      color: var(--primary);
+      padding: 10px 16px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-choice:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 4px solid;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green);
+      color: #064E3B;
+    }
+
+    .feedback-banner.bad {
+      display: block;
+      background: var(--accent-red-bg);
+      border-color: var(--accent-red);
+      color: #7F1D1D;
+    }
+
+    /* Profile Selector Buttons */
+    .profile-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .profile-btn {
+      padding: 9px 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .profile-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .alloc-bar {
+      display: flex;
+      height: 22px;
+      width: 100%;
+      overflow: hidden;
+      margin: 14px 0;
+      border-radius: 3px;
+    }
+
+    /* Quiz & Checklist */
+    .quiz-item {
+      border: 1px solid var(--border);
+      padding: 18px;
+      margin-bottom: 16px;
+      background: #FFFFFF;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: var(--primary-deep);
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .quiz-opt:hover {
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.selected-correct {
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green);
+      color: #064E3B;
+      font-weight: 700;
+    }
+
+    .quiz-opt.selected-wrong {
+      background: var(--accent-red-bg);
+      border-color: var(--accent-red);
+      color: #7F1D1D;
+    }
+
+    .btn-primary-solid {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 22px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary-solid:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--primary-deep);
+      color: #DCEEFB;
+      padding: 44px 20px 28px;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .footer-grid h4 {
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-grid p, .footer-grid li {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      color: #BCE0FD;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      text-align: left;
+      padding: 0;
+    }
+
+    .footer-link:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      max-width: 1140px;
+      margin: 20px auto 0;
+      font-size: 0.8rem;
+      color: #9FB3C8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" onclick="navigateTo('home')" aria-label="Ir a inicio de Capital Seguro">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Capital Seguro</span>
+          <span class="brand-sub">Educación Financiera</span>
+        </div>
+      </button>
+
+      <div class="header-actions">
+        <button class="btn-outline-nav" id="btnNavTemas" onclick="navigateTo('temas', 'ahorro')">
+          Explorar temas ▾
+        </button>
+        <button class="btn-outline-nav" id="btnNavHerramientas" onclick="navigateTo('herramientas', 'calc')">
+          Herramientas ▾
+        </button>
+        <button class="menu-toggle" onclick="toggleDrawer()" aria-label="Abrir menú completo">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-bar navigation -->
+    <nav class="subnav-bar" aria-label="Secciones principales">
+      <div class="subnav-inner">
+        <button class="subnav-link active" data-page="home" onclick="navigateTo('home')">Inicio</button>
+        <button class="subnav-link" data-page="temas" onclick="navigateTo('temas', 'ahorro')">Temas y Guías</button>
+        <button class="subnav-link" data-page="herramientas" onclick="navigateTo('herramientas', 'calc')">Herramientas Prácticas</button>
+        <button class="subnav-link" data-page="autodiagnostico" onclick="navigateTo('autodiagnostico')">Pon a prueba tu criterio</button>
+        <button class="subnav-link" data-page="fuentes" onclick="navigateTo('fuentes')">Fuentes Oficiales</button>
+      </div>
+    </nav>
+
+    <!-- Collapsible Full Drawer -->
+    <div class="drawer-menu" id="drawerMenu">
+      <div class="drawer-grid">
+        <div class="drawer-col">
+          <h4>Guías de Educación Financiera</h4>
+          <ul class="drawer-list">
+            <li><button onclick="navigateTo('temas', 'ahorro')">Ahorro e Inversión</button></li>
+            <li><button onclick="navigateTo('temas', 'riesgo')">Rentabilidad, Riesgo y Diversificación</button></li>
+            <li><button onclick="navigateTo('temas', 'fraude')">Prevención de Estafas y Fraude</button></li>
+            <li><button onclick="navigateTo('temas', 'cripto')">Criptomonedas e IA Responsable</button></li>
+            <li><button onclick="navigateTo('temas', 'etica')">Inversión Ética y Sostenible</button></li>
+          </ul>
+        </div>
+        <div class="drawer-col">
+          <h4>Herramientas Interactivas</h4>
+          <ul class="drawer-list">
+            <li><button onclick="navigateTo('herramientas', 'calc')">Calculadora de Ahorro e Interés</button></li>
+            <li><button onclick="navigateTo('herramientas', 'fraude-sim')">Detector de Ofertas Fraudulentas</button></li>
+            <li><button onclick="navigateTo('herramientas', 'cartera')">Simulador de Diversificación</button></li>
+            <li><button onclick="navigateTo('herramientas', 'ia-check')">Evaluador de Cripto e IA</button></li>
+          </ul>
+        </div>
+        <div class="drawer-col">
+          <h4>Verificación Ciudadana</h4>
+          <ul class="drawer-list">
+            <li><button onclick="navigateTo('autodiagnostico')">Test de Comprensión Financiera</button></li>
+            <li><button onclick="navigateTo('fuentes')">Directorio Oficial (SMV, SBS, BCRP)</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: INICIO (PORTAL EDITORIAL)                                     -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero Carousel Section -->
+    <section class="hero-section">
+      <div class="hero-inner">
+        <p class="hero-kicker" id="heroKicker">Guía práctica para proteger tu dinero y tomar mejores decisiones</p>
+        <h1 class="hero-title" id="heroTitle">Inversión Informada y Responsable para Todos</h1>
+
+        <div class="hero-visual-box" id="heroVisualBox">
+          <!-- Dynamic SVG Illustration injected by JS -->
+        </div>
+
+        <div class="hero-overlay-card">
+          <p class="hero-overlay-text" id="heroBannerText">
+            ¡Aprende a distinguir oportunidades reales de fraudes financieros y planifica tu ahorro paso a paso!
+          </p>
+          <button class="btn-white-solid" id="heroBannerBtn" onclick="navigateTo('herramientas', 'fraude-sim')">
+            Probar detector de fraude →
+          </button>
+        </div>
+
+        <div class="hero-controls">
+          <div style="width:38px;"></div>
+          <div class="hero-dots">
+            <button class="hero-dot active" onclick="setSlide(0)" aria-label="Diapositiva 1"></button>
+            <button class="hero-dot" onclick="setSlide(1)" aria-label="Diapositiva 2"></button>
+            <button class="hero-dot" onclick="setSlide(2)" aria-label="Diapositiva 3"></button>
+          </div>
+          <button class="hero-next-btn" onclick="nextSlide()" aria-label="Siguiente diapositiva">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Section: Este mes destacamos -->
+    <section class="featured-section">
+      <div class="container">
+        <h2 class="section-serif-title">Este mes destacamos ...</h2>
+        <button class="link-line-cta" onclick="navigateTo('temas', 'ahorro')">
+          Ver todas las guías temáticas
+        </button>
+
+        <div class="featured-grid">
+          <article class="featured-card" onclick="navigateTo('temas', 'riesgo')">
+            <div class="featured-card-img">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none">
+                <rect x="20" y="65" width="22" height="30" rx="2" fill="#00629B"/>
+                <rect x="52" y="48" width="22" height="47" rx="2" fill="#147D55"/>
+                <rect x="84" y="32" width="22" height="63" rx="2" fill="#E86C24"/>
+                <path d="M22 55 L58 38 L94 22 L132 14" stroke="#003559" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="132" cy="14" r="5" fill="#E86C24"/>
+              </svg>
+            </div>
+            <div class="featured-card-body">
+              <div>
+                <div class="featured-tag">Fundamentos</div>
+                <h3>Rentabilidad, riesgo y la regla de oro de diversificar</h3>
+                <p>Comprende por qué mayor ganancia esperada siempre implica mayor riesgo y cómo repartir tus ahorros evita pérdidas graves.</p>
+              </div>
+              <span class="card-read-more">Leer guía completa →</span>
+            </div>
+          </article>
+
+          <article class="featured-card" onclick="navigateTo('temas', 'fraude')">
+            <div class="featured-card-img" style="background:#FEF3C7;">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none">
+                <path d="M80 16 L124 34 V62 C124 85 104 97 80 103 C56 97 36 85 36 62 V34 L80 16Z" fill="#00629B"/>
+                <path d="M80 26 L114 40 V61 C114 79 98 89 80 94 C62 89 46 79 46 61 V40 L80 26Z" fill="#FFFFFF"/>
+                <path d="M67 60 L76 69 L95 49" stroke="#147D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="featured-card-body">
+              <div>
+                <div class="featured-tag">Seguridad</div>
+                <h3>Cómo detectar pirámides y falsas promesas de dinero fácil</h3>
+                <p>Identifica las 5 señales de alerta más comunes en redes sociales y verifica si una entidad está realmente autorizada.</p>
+              </div>
+              <span class="card-read-more">Aprender a protegerme →</span>
+            </div>
+          </article>
+
+          <article class="featured-card" onclick="navigateTo('temas', 'cripto')">
+            <div class="featured-card-img" style="background:#E6F5EE;">
+              <svg width="160" height="110" viewBox="0 0 160 110" fill="none">
+                <rect x="44" y="24" width="72" height="54" rx="8" fill="#003559"/>
+                <circle cx="66" cy="48" r="6" fill="#38BDF8"/>
+                <circle cx="94" cy="48" r="6" fill="#38BDF8"/>
+                <rect x="64" y="62" width="32" height="5" rx="2.5" fill="#E86C24"/>
+                <path d="M80 12 V24" stroke="#00629B" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="80" cy="11" r="4" fill="#E86C24"/>
+              </svg>
+            </div>
+            <div class="featured-card-body">
+              <div>
+                <div class="featured-tag">Tecnología Financiera</div>
+                <h3>Uso responsable de criptomonedas e Inteligencia Artificial</h3>
+                <p>Qué riesgos tienen los activos digitales volátiles y por qué la IA debe ser un apoyo de análisis, nunca un sustituto de tu criterio.</p>
+              </div>
+              <span class="card-read-more">Explorar recomendaciones →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Section (Modeled after image 2) -->
+    <section class="tools-home-section">
+      <div class="tools-home-layout">
+        <div class="tools-intro">
+          <div class="kicker-upper">HERRAMIENTAS</div>
+          <h2>Utiliza nuestras herramientas para manejar tus finanzas y vivir con tranquilidad</h2>
+          <p>
+            Establece tus objetivos de ahorro, calcula el crecimiento real de tu dinero con ejemplos en Soles (S/), comprueba cómo diversificar tu capital y pon a prueba ofertas sospechosas antes de transferir un solo sol.
+          </p>
+          <p>
+            Estas opciones están diseñadas para cualquier persona —sin necesidad de conocimientos previos— para resolver dudas de forma práctica y visual.
+          </p>
+          <div class="line-label">APRENDE CON NUESTRAS HERRAMIENTAS</div>
+        </div>
+
+        <div class="framed-tools-grid">
+          <div class="framed-tool-card" onclick="navigateTo('herramientas', 'calc')">
+            <svg class="framed-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <line x1="8" y1="6" x2="16" y2="6"/>
+              <line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/>
+              <line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>
+            </svg>
+            <h3>¿Cuánto puede crecer tu ahorro?</h3>
+            <span>Calculadora de rentabilidad y plazo en S/</span>
+          </div>
+
+          <div class="framed-tool-card" onclick="navigateTo('herramientas', 'fraude-sim')">
+            <svg class="framed-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <h3>¿Inversión real o estafa?</h3>
+            <span>Simulador interactivo de casos reales</span>
+          </div>
+
+          <div class="framed-tool-card" onclick="navigateTo('herramientas', 'cartera')">
+            <svg class="framed-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+              <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+            </svg>
+            <h3>¿Cómo repartir mi dinero?</h3>
+            <span>Simulador de diversificación por perfil</span>
+          </div>
+
+          <div class="framed-tool-card" onclick="navigateTo('herramientas', 'ia-check')">
+            <svg class="framed-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="14" rx="2"/>
+              <path d="M8 21h8M12 18v3"/>
+              <circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/>
+            </svg>
+            <h3>¿Conviene usar cripto o IA?</h3>
+            <span>Evaluador de riesgo digital y criterio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topics Section (Modeled after image 3) -->
+    <section class="topics-blue-section">
+      <div class="container">
+        <div class="topics-kicker-bar">TEMAS</div>
+        <h2>Infórmate sobre los temas que más te interesan</h2>
+
+        <div class="topic-pills-wrap">
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'ahorro')">AHORRO E INVERSIÓN</button>
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'riesgo')">RIESGO Y DIVERSIFICACIÓN</button>
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'fraude')">ESTAFAS Y FRAUDE</button>
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'cripto')">CRIPTOMONEDAS</button>
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'cripto')">INTELIGENCIA ARTIFICIAL</button>
+          <button class="topic-rect-btn" onclick="navigateTo('temas', 'etica')">FINANZAS SOSTENIBLES</button>
+        </div>
+
+        <button class="btn-all-categories" onclick="navigateTo('temas', 'ahorro')">
+          <span>Todas las categorías</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: TEMAS Y GUÍAS (DEDICATED MULTI-TOPIC VIEW)                    -->
+  <!-- ===================================================================== -->
+  <section id="page-temas" class="page-view">
+    <div class="subpage-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Inicio</button>
+          <span>›</span>
+          <span>Temas y Guías</span>
+        </div>
+        <h1 id="topicMainHeading">Guías de Educación Financiera</h1>
+        <p id="topicMainSubtitle">Explora explicaciones claras, sin tecnicismos innecesarios, sobre cómo funciona el dinero, el riesgo y la seguridad digital.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container">
+        <!-- Topic Switcher Tabs -->
+        <div class="topic-tabs-bar" role="tablist">
+          <button class="topic-tab-chip active" data-topic="ahorro" onclick="selectTopic('ahorro')">1. Rentabilidad y Ahorro</button>
+          <button class="topic-tab-chip" data-topic="riesgo" onclick="selectTopic('riesgo')">2. Riesgo y Diversificación</button>
+          <button class="topic-tab-chip" data-topic="fraude" onclick="selectTopic('fraude')">3. Prevención del Fraude</button>
+          <button class="topic-tab-chip" data-topic="cripto" onclick="selectTopic('cripto')">4. Criptomonedas e IA</button>
+          <button class="topic-tab-chip" data-topic="etica" onclick="selectTopic('etica')">5. Ética y Responsabilidad</button>
+        </div>
+
+        <div id="topicContentContainer">
+          <!-- Rendered dynamically by selectTopic() -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: HERRAMIENTAS PRÁCTICAS (CALCULATORS & SIMULATORS)             -->
+  <!-- ===================================================================== -->
+  <section id="page-herramientas" class="page-view">
+    <div class="subpage-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Inicio</button>
+          <span>›</span>
+          <span>Herramientas Interactivas</span>
+        </div>
+        <h1>Herramientas Prácticas de Educación Financiera</h1>
+        <p>Elige la herramienta que deseas utilizar hoy. Todas funcionan en tiempo real y con ejemplos en Soles (S/).</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container">
+        <div class="topic-tabs-bar">
+          <button class="topic-tab-chip active" data-tool="calc" onclick="scrollToTool('tool-calc', this)">1. Calculadora de Ahorro</button>
+          <button class="topic-tab-chip" data-tool="fraude-sim" onclick="scrollToTool('tool-fraude', this)">2. Detector de Estafas</button>
+          <button class="topic-tab-chip" data-tool="cartera" onclick="scrollToTool('tool-cartera', this)">3. Simulador de Cartera</button>
+          <button class="topic-tab-chip" data-tool="ia-check" onclick="scrollToTool('tool-ia', this)">4. Evaluador Cripto e IA</button>
+        </div>
+
+        <!-- TOOL 1: CALCULADORA DE RENTABILIDAD -->
+        <div class="tool-panel" id="tool-calc">
+          <div class="tool-panel-header">
+            <h2>¿Cuánto puede crecer tu ahorro?</h2>
+            <span class="badge-soles">Moneda: Soles (S/)</span>
+          </div>
+          <p style="color:var(--text-body); margin-bottom:20px;">
+            Compara cómo evoluciona tu capital cuando lo inviertes con una rentabilidad anual constante frente a guardarlo sin generar intereses.
+          </p>
+
+          <div class="calc-grid">
+            <div>
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Ahorro inicial (S/):</span>
+                  <span class="control-value" id="valInicial">S/ 1,000</span>
+                </div>
+                <input type="range" id="rngInicial" min="200" max="15000" step="100" value="1000" oninput="updateCalculator()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Aporte mensual adicional (S/):</span>
+                  <span class="control-value" id="valMensual">S/ 150</span>
+                </div>
+                <input type="range" id="rngMensual" min="0" max="2000" step="50" value="150" oninput="updateCalculator()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Rentabilidad anual estimada (%):</span>
+                  <span class="control-value" id="valTasa">7% anual</span>
+                </div>
+                <input type="range" id="rngTasa" min="1" max="15" step="0.5" value="7" oninput="updateCalculator()">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Plazo de inversión (años):</span>
+                  <span class="control-value" id="valAnios">5 años</span>
+                </div>
+                <input type="range" id="rngAnios" min="1" max="20" step="1" value="5" oninput="updateCalculator()">
+              </div>
+            </div>
+
+            <div>
+              <div class="result-cards-row">
+                <div class="metric-box">
+                  <div class="metric-title">Total aportado</div>
+                  <div class="metric-num" id="resAportado">S/ 10,000</div>
+                </div>
+                <div class="metric-box">
+                  <div class="metric-title">Ganancia generada</div>
+                  <div class="metric-num" style="color:var(--accent-green);" id="resGanancia">+ S/ 1,923</div>
+                </div>
+                <div class="metric-box highlight">
+                  <div class="metric-title">Monto final estimado</div>
+                  <div class="metric-num" id="resTotal">S/ 11,923</div>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-subtle); padding:16px; border:1px solid var(--border);">
+                <div style="font-size:0.82rem; font-weight:700; margin-bottom:8px; color:var(--text-main);">Comparación visual:</div>
+                <div style="margin-bottom:8px;">
+                  <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:3px;">Solo tu dinero aportado sin interés:</div>
+                  <div style="background:#CBD5E1; height:14px; border-radius:2px; overflow:hidden;">
+                    <div id="barBase" style="background:#64748B; height:100%; width:80%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem; color:var(--primary); font-weight:700; margin-bottom:3px;">Con rentabilidad compuesta:</div>
+                  <div style="background:#DCEEFB; height:14px; border-radius:2px; overflow:hidden;">
+                    <div style="background:var(--primary); height:100%; width:100%;"></div>
+                  </div>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:10px;">
+                  Nota: Toda rentabilidad futura es estimada y varía según el instrumento financiero elegido. Desconfía de quien prometa tasas altas garantizadas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: SIMULADOR ANTI-FRAUDE -->
+        <div class="tool-panel" id="tool-fraude">
+          <div class="tool-panel-header">
+            <h2>¿Inversión real o estafa? Haz la prueba</h2>
+            <span class="badge-soles" id="fraudCounter">Caso 1 de 3</span>
+          </div>
+          <p style="color:var(--text-body); margin-bottom:16px;">
+            Analiza situaciones reales que circulan por WhatsApp, TikTok o Telegram y decide cómo actuarías antes de poner en riesgo tu dinero.
+          </p>
+
+          <div class="fraud-case-card">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--accent-amber); text-transform:uppercase;" id="fraudContext">
+              Tienes S/ 500 ahorrados y recibes este mensaje:
+            </div>
+            <div class="fraud-msg-bubble" id="fraudQuote">
+              “Gana 20% mensual garantizado con nuestro bot de IA cripto. Cupos solo hasta hoy. Trae a 2 amigos y ganas un bono.”
+            </div>
+
+            <div class="btn-choice-group" id="fraudChoices">
+              <button class="btn-choice" onclick="answerFraud(0)">Invierto ya para aprovechar</button>
+              <button class="btn-choice" onclick="answerFraud(1)">Pruebo con poco dinero</button>
+              <button class="btn-choice" onclick="answerFraud(2)">Primero verifico en fuentes oficiales</button>
+            </div>
+
+            <div class="feedback-banner" id="fraudFeedback"></div>
+
+            <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.82rem; color:var(--text-muted);">Regla clave: Si exige reclutar personas o promete ganancias fijas altas, es alerta roja.</span>
+              <button class="btn-primary-solid" onclick="nextFraudCase()">Siguiente caso →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 3: SIMULADOR DE DIVERSIFICACIÓN -->
+        <div class="tool-panel" id="tool-cartera">
+          <div class="tool-panel-header">
+            <h2>¿Cómo repartir mi dinero según mi perfil?</h2>
+            <span class="badge-soles">Diversificación</span>
+          </div>
+          <p style="color:var(--text-body); margin-bottom:14px;">
+            Selecciona tu perfil y observa un ejemplo educativo de cómo distribuir un capital de <strong>S/ 2,000</strong> para no concentrar todo el riesgo en un solo lugar.
+          </p>
+
+          <div class="profile-btns">
+            <button class="profile-btn active" onclick="setProfile('conservador', this)">Perfil Conservador (Priorizo seguridad)</button>
+            <button class="profile-btn" onclick="setProfile('moderado', this)">Perfil Moderado (Equilibrio)</button>
+            <button class="profile-btn" onclick="setProfile('crecimiento', this)">Perfil Crecimiento (Largo plazo)</button>
+          </div>
+
+          <div id="portfolioResult" style="background:var(--bg-subtle); border:1px solid var(--border); padding:20px;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- TOOL 4: EVALUADOR CRIPTO E IA -->
+        <div class="tool-panel" id="tool-ia">
+          <div class="tool-panel-header">
+            <h2>Evaluador de uso responsable de Cripto e IA</h2>
+            <span class="badge-soles">Criterio Digital</span>
+          </div>
+          <p style="color:var(--text-body); margin-bottom:16px;">
+            Marca las afirmaciones que aplican a una plataforma o herramienta que estés evaluando:
+          </p>
+
+          <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:18px;">
+            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-size:0.94rem;">
+              <input type="checkbox" class="ia-chk" value="risk" onchange="evaluateIA()" style="margin-top:4px;">
+              <span>Entiendo que el precio de las criptomonedas puede caer más de 30% en pocos días y solo usaría dinero que no necesito para gastos básicos.</span>
+            </label>
+            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-size:0.94rem;">
+              <input type="checkbox" class="ia-chk" value="custody" onchange="evaluateIA()" style="margin-top:4px;">
+              <span>Nunca compartiré mi frase semilla, claves privadas ni códigos SMS con supuestos asesores o soporte técnico.</span>
+            </label>
+            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-size:0.94rem;">
+              <input type="checkbox" class="ia-chk" value="ai-support" onchange="evaluateIA()" style="margin-top:4px;">
+              <span>Uso la Inteligencia Artificial únicamente para resumir conceptos o comparar comisiones, verificando siempre los datos en fuentes oficiales.</span>
+            </label>
+            <label style="display:flex; gap:10px; align-items:flex-start; cursor:pointer; font-size:0.94rem;">
+              <input type="checkbox" class="ia-chk" value="no-bot" onchange="evaluateIA()" style="margin-top:4px;">
+              <span>No he entregado mi dinero ni acceso a mi cuenta a un “bot automático” que promete ganancias diarias sin pérdida.</span>
+            </label>
+          </div>
+
+          <div id="iaEvalBox" class="callout-box warning">
+            Marca las casillas anteriores para comprobar tu nivel de protección digital antes de operar.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: PON A PRUEBA TU CRITERIO (ENCUESTA BREVE Y REFLEXIÓN)          -->
+  <!-- ===================================================================== -->
+  <section id="page-autodiagnostico" class="page-view">
+    <div class="subpage-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Inicio</button>
+          <span>›</span>
+          <span>Pon a prueba tu criterio</span>
+        </div>
+        <h1>Comprueba lo aprendido en 2 minutos</h1>
+        <p>Responde estas 5 preguntas breves y revisa tu nivel de preparación para tomar decisiones financieras informadas y éticas.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container" style="max-width:820px;">
+        <div id="quizContainer"></div>
+
+        <div id="quizSummary" style="display:none; background:var(--primary-tint); border:2px solid var(--primary); padding:24px; margin-top:24px;">
+          <h3 style="font-family:var(--font-serif); color:var(--primary-deep); font-size:1.35rem; margin-bottom:8px;" id="quizScoreTitle"></h3>
+          <p style="color:var(--text-body); margin-bottom:14px;" id="quizScoreDesc"></p>
+          <div style="background:#FFFFFF; padding:16px; border-left:4px solid var(--accent-green); font-size:0.92rem; color:var(--text-main);">
+            <strong>Compromiso ético al invertir:</strong> Invertir con responsabilidad significa informarse con fuentes verificadas, no promover esquemas engañosos entre familiares o amigos, respetar la privacidad de datos y priorizar proyectos transparentes que generen bienestar real.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 5: FUENTES OFICIALES                                             -->
+  <!-- ===================================================================== -->
+  <section id="page-fuentes" class="page-view">
+    <div class="subpage-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <button onclick="navigateTo('home')">Inicio</button>
+          <span>›</span>
+          <span>Fuentes Oficiales</span>
+        </div>
+        <h1>Dónde verificar antes de invertir</h1>
+        <p>Nunca confíes únicamente en capturas de pantalla o testimonios en redes sociales. Consulta siempre los registros oficiales gratuitos.</p>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container">
+        <div class="featured-grid">
+          <div class="article-card">
+            <div class="featured-tag">Mercado de Valores</div>
+            <h2>SMV — Superintendencia del Mercado de Valores</h2>
+            <p>Permite verificar qué sociedades agentes de bolsa, fondos mutuos y empresas están autorizadas para captar dinero del público e invertir en el mercado de capitales.</p>
+            <ul class="clean-list">
+              <li>Registro Público del Mercado de Valores.</li>
+              <li>Alertas sobre entidades no autorizadas.</li>
+            </ul>
+          </div>
+
+          <div class="article-card">
+            <div class="featured-tag">Bancos, Seguros y AFP</div>
+            <h2>SBS — Superintendencia de Banca, Seguros y AFP</h2>
+            <p>Supervisa bancos, cajas municipales, financieras, cooperativas y seguros. Ofrece comparadores oficiales de tasas de ahorro y alertas contra esquemas informales.</p>
+            <ul class="clean-list">
+              <li>Consulta de entidades supervisadas y Fondo de Seguro de Depósitos.</li>
+              <li>Portal de educación financiera y prevención de fraudes.</li>
+            </ul>
+          </div>
+
+          <div class="article-card">
+            <div class="featured-tag">Política Monetaria y Estadísticas</div>
+            <h2>BCRP — Banco Central de Reserva del Perú</h2>
+            <p>Publica indicadores económicos oficiales, inflación, tasas de referencia y advertencias sobre el uso y riesgos de activos virtuales no respaldados.</p>
+            <ul class="clean-list">
+              <li>Reportes de estabilidad financiera.</li>
+              <li>Glosario económico y estadísticas públicas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h4>Capital Seguro</h4>
+        <p>Portal ciudadano de educación financiera básica, prevención de fraudes y criterio responsable frente a nuevas tecnologías.</p>
+      </div>
+      <div>
+        <h4>Secciones</h4>
+        <ul>
+          <li><button class="footer-link" onclick="navigateTo('home')">Portada principal</button></li>
+          <li><button class="footer-link" onclick="navigateTo('temas', 'ahorro')">Guías temáticas</button></li>
+          <li><button class="footer-link" onclick="navigateTo('herramientas', 'calc')">Calculadoras y simuladores</button></li>
+          <li><button class="footer-link" onclick="navigateTo('autodiagnostico')">Test de criterio financiero</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Principios clave</h4>
+        <ul>
+          <li>• No existe rentabilidad alta sin riesgo.</li>
+          <li>• Verifica toda entidad antes de transferir.</li>
+          <li>• La IA informa, pero tú decides.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Capital Seguro — Material informativo y educativo. No constituye asesoría financiera personalizada.</span>
+      <span>Uso libre para consulta ciudadana</span>
+    </div>
+  </footer>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    /* ---------- 1. HERO CAROUSEL DATA ---------- */
+    const heroSlides = [
+      {
+        kicker: "Guía práctica para proteger tu dinero y tomar mejores decisiones",
+        title: "Inversión Informada y Responsable para Todos",
+        banner: "¡Aprende a distinguir oportunidades reales de fraudes financieros y planifica tu ahorro paso a paso!",
+        btnText: "Probar detector de fraude →",
+        action: () => navigateTo('herramientas', 'fraude-sim'),
+        svg: `
+          <svg class="hero-graphic" viewBox="0 0 800 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#E3F2FD"/>
+            <circle cx="670" cy="60" r="95" fill="#BBDEFB" opacity="0.6"/>
+            <circle cx="130" cy="210" r="80" fill="#BBDEFB" opacity="0.5"/>
+            <!-- Rising Chart Bars -->
+            <rect x="140" y="145" width="44" height="65" rx="4" fill="#00629B"/>
+            <rect x="204" y="118" width="44" height="92" rx="4" fill="#0284C7"/>
+            <rect x="268" y="88" width="44" height="122" rx="4" fill="#147D55"/>
+            <path d="M150 130 L225 98 L295 62 L375 42" stroke="#E86C24" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="375" cy="42" r="8" fill="#E86C24"/>
+            <!-- Protection Shield -->
+            <path d="M555 44 L635 74 V126 C635 168 600 192 555 204 C510 192 475 168 475 126 V74 L555 44Z" fill="#003559"/>
+            <path d="M555 60 L620 84 V124 C620 158 591 178 555 188 C519 178 490 158 490 124 V84 L555 60Z" fill="#FFFFFF"/>
+            <path d="M530 124 L548 142 L584 104" stroke="#147D55" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `
+      },
+      {
+        kicker: "Calculadoras y simuladores en Soles (S/)",
+        title: "Descubre cómo crece tu ahorro cuando diversificas con criterio",
+        banner: "Simula distintos plazos y perfiles de riesgo sin arriesgar un solo sol de tu bolsillo.",
+        btnText: "Abrir calculadora de ahorro →",
+        action: () => navigateTo('herramientas', 'calc'),
+        svg: `
+          <svg class="hero-graphic" viewBox="0 0 800 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#E6F5EE"/>
+            <circle cx="240" cy="125" r="78" fill="#FFFFFF" stroke="#00629B" stroke-width="14"/>
+            <path d="M240 47 A78 78 0 0 1 318 125 L240 125 Z" fill="#147D55"/>
+            <path d="M318 125 A78 78 0 0 1 215 199 L240 125 Z" fill="#E86C24"/>
+            <rect x="410" y="65" width="260" height="32" rx="4" fill="#00629B"/>
+            <rect x="410" y="112" width="210" height="32" rx="4" fill="#147D55"/>
+            <rect x="410" y="159" width="160" height="32" rx="4" fill="#E86C24"/>
+          </svg>
+        `
+      },
+      {
+        kicker: "Tecnología y ética financiera",
+        title: "Criptomonedas e Inteligencia Artificial: úsalas con precaución",
+        banner: "Conoce los riesgos de los activos volátiles y mantén siempre el control humano sobre tus decisiones.",
+        btnText: "Leer guía de Cripto e IA →",
+        action: () => navigateTo('temas', 'cripto'),
+        svg: `
+          <svg class="hero-graphic" viewBox="0 0 800 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="800" height="250" fill="#EFF6FF"/>
+            <rect x="210" y="55" width="140" height="120" rx="14" fill="#003559"/>
+            <circle cx="255" cy="105" r="12" fill="#38BDF8"/>
+            <circle cx="305" cy="105" r="12" fill="#38BDF8"/>
+            <rect x="250" y="138" width="60" height="10" rx="5" fill="#E86C24"/>
+            <path d="M380 115 H455" stroke="#00629B" stroke-width="5" stroke-dasharray="8 8"/>
+            <circle cx="535" cy="115" r="62" fill="#FFFFFF" stroke="#147D55" stroke-width="6"/>
+            <path d="M512 115 L528 131 L560 99" stroke="#147D55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+
+    function renderSlide() {
+      const s = heroSlides[currentSlide];
+      document.getElementById('heroKicker').textContent = s.kicker;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroVisualBox').innerHTML = s.svg;
+      document.getElementById('heroBannerText').textContent = s.banner;
+      const btn = document.getElementById('heroBannerBtn');
+      btn.textContent = s.btnText;
+      btn.onclick = s.action;
+
+      document.querySelectorAll('.hero-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+    function setSlide(idx) {
+      currentSlide = idx;
+      renderSlide();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % heroSlides.length;
+      renderSlide();
+    }
+
+    /* ---------- 2. PAGE NAVIGATION (MULTI-PAGE ROUTER) ---------- */
+    function toggleDrawer() {
+      document.getElementById('drawerMenu').classList.toggle('open');
+    }
+
+    function navigateTo(pageId, param = null) {
+      document.getElementById('drawerMenu').classList.remove('open');
+
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.querySelectorAll('.subnav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pageId === 'temas' && param) {
+        selectTopic(param);
+      }
+      if (pageId === 'herramientas' && param) {
+        const map = { 'calc': 'tool-calc', 'fraude-sim': 'tool-fraude', 'cartera': 'tool-cartera', 'ia-check': 'tool-ia' };
+        if (map[param]) {
+          setTimeout(() => {
+            const el = document.getElementById(map[param]);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+      }
+    }
+
+    function scrollToTool(elementId, btnEl) {
+      document.querySelectorAll('#page-herramientas .topic-tab-chip').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const el = document.getElementById(elementId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ---------- 3. TOPICS CONTENT DATA ---------- */
+    const topicsData = {
+      ahorro: {
+        heading: "Ahorro, Rentabilidad y Valor del Dinero en el Tiempo",
+        subtitle: "Aprende la diferencia entre guardar dinero y hacerlo crecer de manera informada.",
+        html: `
+          <div class="article-layout">
+            <div>
+              <div class="article-card">
+                <h2>¿Qué es realmente la rentabilidad?</h2>
+                <p>La <strong>rentabilidad</strong> es la ganancia o rendimiento que obtienes sobre el dinero que decidiste invertir durante un periodo determinado. Se expresa generalmente como un porcentaje anual.</p>
+                <div class="callout-box">
+                  <strong>Fórmula sencilla:</strong> Rentabilidad (%) = (Ganancia obtenida ÷ Dinero invertido) × 100.<br>
+                  <em>Ejemplo:</em> Si inviertes S/ 1,000 y al cabo de un año recibes S/ 1,070, tu ganancia fue de S/ 70, equivalente a una rentabilidad del 7%.
+                </div>
+                <h3>Ahorrar vs. Invertir</h3>
+                <ul class="clean-list">
+                  <li><strong>Ahorrar:</strong> Es reservar parte de tus ingresos actuales en un lugar seguro y disponible (como una cuenta de ahorros o depósito) para metas cercanas o emergencias.</li>
+                  <li><strong>Invertir:</strong> Es destinar dinero a instrumentos productivos (fondos, bonos, acciones o negocios formales) buscando que crezca por encima de la inflación a mediano o largo plazo.</li>
+                </ul>
+                <h3>El efecto del tiempo y la constancia</h3>
+                <p>Cuando reinviertes las ganancias obtenidas en lugar de gastarlas, se produce el <strong>interés compuesto</strong>: tus ganancias empiezan a generar nuevas ganancias.</p>
+              </div>
+            </div>
+            <aside>
+              <div class="sidebar-widget">
+                <h4>Ponlo en práctica hoy</h4>
+                <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:14px;">Calcula cuánto podrías acumular ahorrando pequeñas cantidades cada mes en Soles.</p>
+                <button class="btn-primary-solid" onclick="navigateTo('herramientas', 'calc')">Ir a la Calculadora →</button>
+              </div>
+              <div class="sidebar-widget">
+                <h4>Antes de empezar</h4>
+                <p style="font-size:0.88rem; color:var(--text-body);">Forma primero un <strong>fondo de emergencia</strong> equivalente a 3 meses de tus gastos básicos antes de asumir riesgos de inversión.</p>
+              </div>
+            </aside>
+          </div>
+        `
+      },
+      riesgo: {
+        heading: "Riesgo y Diversificación: Cómo Proteger tu Capital",
+        subtitle: "Comprende por qué toda inversión conlleva incertidumbre y cómo reducirla sin dejar de crecer.",
+        html: `
+          <div class="article-layout">
+            <div>
+              <div class="article-card">
+                <h2>La relación inseparable entre riesgo y rentabilidad</h2>
+                <p>El <strong>riesgo financiero</strong> es la posibilidad de que el resultado real de una inversión sea menor al esperado, e incluso de perder parte o la totalidad del capital.</p>
+                <div class="callout-box warning">
+                  <strong>Regla fundamental del mercado:</strong> A mayor rentabilidad esperada, mayor es el riesgo asumido. Si alguien te ofrece ganancias muy altas sin ningún riesgo, estás frente a una señal clara de engaño.
+                </div>
+                <h3>¿Qué es la diversificación?</h3>
+                <p>Diversificar significa repartir tu dinero entre distintos tipos de activos, sectores y plazos en lugar de apostar todo a una sola opción.</p>
+                <ul class="clean-list">
+                  <li><strong>Renta fija (menor volatilidad):</strong> Depósitos a plazo o bonos donde conoces de antemano las condiciones de pago.</li>
+                  <li><strong>Renta variable (mayor potencial y variación):</strong> Acciones o fondos que suben y bajan según el desempeño de las empresas y la economía.</li>
+                  <li><strong>Liquidez:</strong> Mantener siempre una parte disponible para imprevistos sin tener que vender tus inversiones en un mal momento.</li>
+                </ul>
+              </div>
+            </div>
+            <aside>
+              <div class="sidebar-widget">
+                <h4>Simula tu distribución</h4>
+                <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:14px;">Prueba cómo se reparte un capital de S/ 2,000 según tu tolerancia al riesgo.</p>
+                <button class="btn-primary-solid" onclick="navigateTo('herramientas', 'cartera')">Simular Cartera →</button>
+              </div>
+            </aside>
+          </div>
+        `
+      },
+      fraude: {
+        heading: "Prevención del Fraude y Esquemas Piramidales",
+        subtitle: "Aprende a identificar las tácticas más usadas para engañar a ahorristas e inversionistas.",
+        html: `
+          <div class="article-layout">
+            <div>
+              <div class="article-card">
+                <h2>5 señales de alerta que nunca debes ignorar</h2>
+                <p>Los estafadores suelen presentarse como asesores exitosos, plataformas tecnológicas exclusivas o grupos privados en redes sociales.</p>
+                <ul class="clean-list">
+                  <li><strong>1. Rentabilidad alta y “garantizada”:</strong> Promesas como “15% o 20% mensual sin riesgo”. Ningún instrumento financiero legal puede garantizar rendimientos extraordinarios fijos.</li>
+                  <li><strong>2. Urgencia artificial:</strong> Frases como “solo quedan 3 cupos hoy” o “invierte antes de medianoche” buscan impedir que investigues con calma.</li>
+                  <li><strong>3. Reclutamiento de referidos:</strong> Si las ganancias dependen de traer nuevos participantes que aporten dinero, es un esquema piramidal o Ponzi.</li>
+                  <li><strong>4. Pagos a cuentas personales:</strong> Te piden transferir dinero a cuentas bancarias de personas naturales o billeteras no vinculadas a una empresa supervisada.</li>
+                  <li><strong>5. Suplantación de identidad:</strong> Usan logotipos falsos de bancos, medios de comunicación o entidades públicas para aparentar respaldo.</li>
+                </ul>
+                <div class="callout-box danger">
+                  <strong>Nunca compartas:</strong> Contraseñas, códigos de verificación SMS, fotos de tu documento de identidad ni acceso remoto a tu celular.
+                </div>
+              </div>
+            </div>
+            <aside>
+              <div class="sidebar-widget">
+                <h4>Pon a prueba tu ojo crítico</h4>
+                <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:14px;">Practica con 3 mensajes reales y comprueba si detectarías la trampa a tiempo.</p>
+                <button class="btn-primary-solid" onclick="navigateTo('herramientas', 'fraude-sim')">Iniciar Simulador →</button>
+              </div>
+            </aside>
+          </div>
+        `
+      },
+      cripto: {
+        heading: "Uso Responsable de Criptomonedas e Inteligencia Artificial",
+        subtitle: "Aprovecha la innovación tecnológica sin caer en la especulación impulsiva ni delegar tu criterio.",
+        html: `
+          <div class="article-layout">
+            <div>
+              <div class="article-card">
+                <h2>Criptomonedas: alta volatilidad y responsabilidad individual</h2>
+                <p>Los criptoactivos son activos digitales descentralizados cuyo valor fluctúa fuertemente según la oferta y demanda global. No cuentan con el respaldo de un banco central ni con seguro de depósitos.</p>
+                <ul class="clean-list">
+                  <li><strong>Volatilidad extrema:</strong> Su precio puede subir o caer bruscamente en cuestión de horas.</li>
+                  <li><strong>Irreversibilidad:</strong> Si envías fondos a una dirección equivocada o caes en un enlace falso (<em>phishing</em>), no existe una entidad que pueda revertir la operación.</li>
+                  <li><strong>Regla de prudencia:</strong> Nunca endeudarte ni comprometer dinero destinado a estudios, salud o alimentación en activos altamente especulativos.</li>
+                </ul>
+
+                <h3>Inteligencia Artificial en decisiones de inversión</h3>
+                <p>La IA puede resumir reportes financieros, explicar conceptos complejos y comparar comisiones en segundos, pero <strong>no predice el futuro del mercado</strong>.</p>
+                <div class="callout-box">
+                  <strong>Criterio humano siempre al mando:</strong> Los modelos de IA pueden cometer errores, usar datos desactualizados o ser utilizados como gancho publicitario por falsos “bots de trading”. Verifica cada dato en fuentes oficiales antes de decidir.
+                </div>
+              </div>
+            </div>
+            <aside>
+              <div class="sidebar-widget">
+                <h4>Checklist Digital</h4>
+                <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:14px;">Evalúa si cumples las medidas mínimas de seguridad antes de usar herramientas digitales.</p>
+                <button class="btn-primary-solid" onclick="navigateTo('herramientas', 'ia-check')">Evaluar mi seguridad →</button>
+              </div>
+            </aside>
+          </div>
+        `
+      },
+      etica: {
+        heading: "Ética, Transparencia e Inversión Responsable",
+        subtitle: "Invertir con responsabilidad también implica considerar el impacto social, ambiental y ciudadano.",
+        html: `
+          <div class="article-layout">
+            <div>
+              <div class="article-card">
+                <h2>Más allá de la ganancia inmediata</h2>
+                <p>Una decisión financiera responsable no solo busca proteger el patrimonio personal, sino actuar con integridad y transparencia frente a la comunidad.</p>
+                <ul class="clean-list">
+                  <li><strong>Criterios ESG (Ambientales, Sociales y de Gobernanza):</strong> Evaluar si las empresas en las que invertimos respetan el medio ambiente, los derechos laborales y mantienen una gestión honesta.</li>
+                  <li><strong>Responsabilidad al compartir información:</strong> Nunca recomendar ni promocionar plataformas de inversión no verificadas a familiares, compañeros o seguidores en redes sociales.</li>
+                  <li><strong>Educación continua:</strong> Consultar fuentes oficiales, leer los contratos completos y preguntar todas las comisiones antes de firmar o transferir dinero.</li>
+                </ul>
+              </div>
+            </div>
+            <aside>
+              <div class="sidebar-widget">
+                <h4>Comprueba tus conocimientos</h4>
+                <p style="font-size:0.9rem; color:var(--text-body); margin-bottom:14px;">Realiza el test breve de 5 preguntas y repasa los principios esenciales.</p>
+                <button class="btn-primary-solid" onclick="navigateTo('autodiagnostico')">Hacer Test Breve →</button>
+              </div>
+            </aside>
+          </div>
+        `
+      }
+    };
+
+    function selectTopic(topicKey) {
+      const data = topicsData[topicKey] || topicsData.ahorro;
+      document.getElementById('topicMainHeading').textContent = data.heading;
+      document.getElementById('topicMainSubtitle').textContent = data.subtitle;
+      document.getElementById('topicContentContainer').innerHTML = data.html;
+
+      document.querySelectorAll('#page-temas .topic-tab-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.topic === topicKey);
+      });
+    }
+
+    /* ---------- 4. CALCULATOR LOGIC ---------- */
+    function updateCalculator() {
+      const inicial = Number(document.getElementById('rngInicial').value);
+      const mensual = Number(document.getElementById('rngMensual').value);
+      const tasaAnual = Number(document.getElementById('rngTasa').value) / 100;
+      const anios = Number(document.getElementById('rngAnios').value);
+
+      document.getElementById('valInicial').textContent = `S/ ${inicial.toLocaleString('es-PE')}`;
+      document.getElementById('valMensual').textContent = `S/ ${mensual.toLocaleString('es-PE')}`;
+      document.getElementById('valTasa').textContent = `${(tasaAnual * 100).toFixed(1)}% anual`;
+      document.getElementById('valAnios').textContent = `${anios} ${anios === 1 ? 'año' : 'años'}`;
+
+      const meses = anios * 12;
+      const tasaMensual = Math.pow(1 + tasaAnual, 1 / 12) - 1;
+      let saldo = inicial;
+      for (let m = 0; m < meses; m++) {
+        saldo = (saldo + mensual) * (1 + tasaMensual);
+      }
+
+      const aportado = inicial + mensual * meses;
+      const ganancia = Math.max(0, Math.round(saldo - aportado));
+      const total = Math.round(saldo);
+
+      document.getElementById('resAportado').textContent = `S/ ${aportado.toLocaleString('es-PE')}`;
+      document.getElementById('resGanancia').textContent = `+ S/ ${ganancia.toLocaleString('es-PE')}`;
+      document.getElementById('resTotal').textContent = `S/ ${total.toLocaleString('es-PE')}`;
+
+      const pctBase = Math.min(100, Math.round((aportado / total) * 100));
+      document.getElementById('barBase').style.width = `${pctBase}%`;
+    }
+
+    /* ---------- 5. FRAUD SIMULATOR LOGIC ---------- */
+    const fraudCases = [
+      {
+        context: "Tienes S/ 500 ahorrados y recibes este mensaje:",
+        quote: "“Gana 20% mensual garantizado con nuestro bot de IA cripto. Cupos solo hasta hoy. Trae a 2 amigos y ganas un bono.”",
+        feedbacks: [
+          { ok: false, text: "Alerta roja: Un 20% mensual equivale a más de 790% anual. Ninguna inversión legal garantiza ese rendimiento y pedir reclutar amigos es típico de un esquema piramidal." },
+          { ok: false, text: "Cuidado: Las estafas suelen devolverte una pequeña ganancia al inicio para que confíes e inviertas mucho más dinero antes de desaparecer." },
+          { ok: true, text: "¡Excelente decisión! Verificar en la SMV o SBS antes de transferir evita perder tus S/ 500 en plataformas no autorizadas." }
+        ]
+      },
+      {
+        context: "Ves un video en redes sociales con el logo de un banco conocido:",
+        quote: "“Invierte desde S/ 350 en acciones estatales y recibe dividendos semanales en tu cuenta. Regístrate en este enlace externo ahora.”",
+        feedbacks: [
+          { ok: false, text: "Es una suplantación (phishing): Los bancos y empresas reguladas nunca captan dinero mediante enlaces externos en anuncios de redes sociales." },
+          { ok: false, text: "Arriesgas tus datos: Al ingresar tu tarjeta o clave en enlaces no oficiales pueden vaciar tu cuenta bancaria." },
+          { ok: true, text: "¡Correcto! Siempre debes ingresar directamente desde la web oficial de la entidad y comprobar su registro en la SMV o SBS." }
+        ]
+      },
+      {
+        context: "Un conocido te invita a un grupo privado de inversión:",
+        quote: "“Solo tienes que depositar S/ 800 a la cuenta personal del administrador del grupo; él opera con inteligencia artificial y reparte ganancias los viernes.”",
+        feedbacks: [
+          { ok: false, text: "Nunca transfieras dinero para inversión a cuentas bancarias de personas naturales. No existe respaldo legal ni fiscalización." },
+          { ok: false, text: "Aunque te lo recomiende un amigo, él también puede estar siendo engañado sin saberlo." },
+          { ok: true, text: "¡Muy bien! Las entidades autorizadas para administrar fondos reciben aportes únicamente en cuentas institucionales auditadas." }
+        ]
+      }
+    ];
+
+    let fraudIdx = 0;
+
+    function renderFraudCase() {
+      const c = fraudCases[fraudIdx];
+      document.getElementById('fraudCounter').textContent = `Caso ${fraudIdx + 1} de ${fraudCases.length}`;
+      document.getElementById('fraudContext').textContent = c.context;
+      document.getElementById('fraudQuote').textContent = c.quote;
+      const fb = document.getElementById('fraudFeedback');
+      fb.className = 'feedback-banner';
+      fb.textContent = '';
+    }
+
+    function answerFraud(choiceIdx) {
+      const res = fraudCases[fraudIdx].feedbacks[choiceIdx];
+      const fb = document.getElementById('fraudFeedback');
+      fb.className = 'feedback-banner ' + (res.ok ? 'ok' : 'bad');
+      fb.textContent = res.text;
+    }
+
+    function nextFraudCase() {
+      fraudIdx = (fraudIdx + 1) % fraudCases.length;
+      renderFraudCase();
+    }
+
+    /* ---------- 6. PORTFOLIO DIVERSIFICATION SIMULATOR ---------- */
+    const profiles = {
+      conservador: {
+        title: "Perfil Conservador — Ejemplo sobre S/ 2,000",
+        desc: "Busca proteger el capital frente a caídas bruscas, aceptando rendimientos moderados pero estables.",
+        items: [
+          { label: "Liquidez / Ahorro disponible (40% = S/ 800)", pct: 40, color: "#00629B" },
+          { label: "Renta fija / Depósitos o bonos (45% = S/ 900)", pct: 45, color: "#147D55" },
+          { label: "Renta variable diversificada (15% = S/ 300)", pct: 15, color: "#E86C24" }
+        ]
+      },
+      moderado: {
+        title: "Perfil Moderado — Ejemplo sobre S/ 2,000",
+        desc: "Equilibra seguridad y crecimiento a mediano plazo (3 a 5 años) combinando activos estables y de crecimiento.",
+        items: [
+          { label: "Liquidez / Fondo de respaldo (25% = S/ 500)", pct: 25, color: "#00629B" },
+          { label: "Renta fija / Bonos y plazos (40% = S/ 800)", pct: 40, color: "#147D55" },
+          { label: "Renta variable / Fondos globales (35% = S/ 700)", pct: 35, color: "#E86C24" }
+        ]
+      },
+      crecimiento: {
+        title: "Perfil Crecimiento — Ejemplo sobre S/ 2,000",
+        desc: "Pensado para metas de largo plazo (más de 7 años), soportando variaciones temporales del mercado.",
+        items: [
+          { label: "Liquidez mínima (15% = S/ 300)", pct: 15, color: "#00629B" },
+          { label: "Renta fija de soporte (25% = S/ 500)", pct: 25, color: "#147D55" },
+          { label: "Renta variable / Acciones diversificadas (60% = S/ 1,200)", pct: 60, color: "#E86C24" }
+        ]
+      }
+    };
+
+    function setProfile(key, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const p = profiles[key];
+      const bars = p.items.map(i => `<div style="width:${i.pct}%; background:${i.color};"></div>`).join('');
+      const list = p.items.map(i => `
+        <li style="display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:0.9rem;">
+          <span style="width:12px; height:12px; background:${i.color}; display:inline-block;"></span>
+          <strong>${i.label}</strong>
+        </li>
+      `).join('');
+
+      document.getElementById('portfolioResult').innerHTML = `
+        <h3 style="font-family:var(--font-serif); color:var(--primary-deep); margin-bottom:6px;">${p.title}</h3>
+        <p style="font-size:0.92rem; color:var(--text-body); margin-bottom:12px;">${p.desc}</p>
+        <div class="alloc-bar">${bars}</div>
+        <ul style="list-style:none;">${list}</ul>
+      `;
+    }
+
+    /* ---------- 7. IA & CRYPTO EVALUATOR ---------- */
+    function evaluateIA() {
+      const checked = document.querySelectorAll('.ia-chk:checked').length;
+      const box = document.getElementById('iaEvalBox');
+      if (checked === 4) {
+        box.className = 'callout-box';
+        box.style.background = 'var(--accent-green-bg)';
+        box.style.borderLeftColor = 'var(--accent-green)';
+        box.style.color = '#064E3B';
+        box.innerHTML = '<strong>Nivel óptimo de cautela (4/4):</strong> Aplicas criterios sólidos de seguridad digital, gestión de volatilidad y supervisión humana sobre la IA.';
+      } else {
+        box.className = 'callout-box warning';
+        box.style.background = '';
+        box.style.borderLeftColor = '';
+        box.style.color = '';
+        box.innerHTML = `<strong>Has marcado ${checked} de 4 medidas recomendadas:</strong> Antes de operar con activos digitales o herramientas de IA, asegúrate de cumplir las cuatro condiciones para proteger tu patrimonio.`;
+      }
+    }
+
+    /* ---------- 8. QUIZ LOGIC ---------- */
+    const quizQuestions = [
+      {
+        q: "1. Si una plataforma ofrece una ganancia fija del 18% mensual sin riesgo alguno, ¿qué debes concluir?",
+        opts: [
+          "Que es una oportunidad exclusiva que conviene aprovechar rápido.",
+          "Que presenta una señal clara de fraude o esquema piramidal.",
+          "Que está respaldada automáticamente por el Estado."
+        ],
+        correct: 1
+      },
+      {
+        q: "2. ¿Cuál es el objetivo principal de diversificar tus ahorros e inversiones?",
+        opts: [
+          "Reducir el impacto de una posible pérdida repartiendo el capital en distintas opciones.",
+          "Garantizar que nunca baje el valor de ninguna inversión.",
+          "Concentrar todo el dinero en la moneda digital que más subió ayer."
+        ],
+        correct: 0
+      },
+      {
+        q: "3. ¿Qué papel debe cumplir la Inteligencia Artificial en tus decisiones financieras?",
+        opts: [
+          "Reemplazar por completo tu análisis y manejar tus contraseñas.",
+          "Servir como herramienta de apoyo educativo, verificando siempre los datos en fuentes oficiales.",
+          "Predecir con exactitud qué acción subirá mañana."
+        ],
+        correct: 1
+      },
+      {
+        q: "4. Antes de invertir en una empresa o fondo en el Perú, ¿dónde debes verificar su autorización?",
+        opts: [
+          "En los comentarios de un video viral de redes sociales.",
+          "En los registros oficiales de la SMV o la SBS.",
+          "En el grupo de WhatsApp del promotor."
+        ],
+        correct: 1
+      },
+      {
+        q: "5. ¿Qué caracteriza a una decisión de inversión ética y responsable?",
+        opts: [
+          "Invitar a familiares a esquemas dudosos para cobrar bonos.",
+          "Informarse, respetar la legalidad y considerar el impacto social y ambiental de donde va tu dinero.",
+          "Invertir dinero prestado sin leer las condiciones del contrato."
+        ],
+        correct: 1
+      }
+    ];
+
+    let userAnswers = {};
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="quiz-item">
+          <div class="quiz-q">${item.q}</div>
+          ${item.opts.map((opt, oIdx) => `
+            <button class="quiz-opt" id="qopt-${qIdx}-${oIdx}" onclick="pickQuizOpt(${qIdx}, ${oIdx})">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function pickQuizOpt(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const correctIdx = quizQuestions[qIdx].correct;
+
+      quizQuestions[qIdx].opts.forEach((_, idx) => {
+        const btn = document.getElementById(`qopt-${qIdx}-${idx}`);
+        btn.classList.remove('selected-correct', 'selected-wrong');
+        if (idx === correctIdx) {
+          btn.classList.add('selected-correct');
+        } else if (idx === oIdx && oIdx !== correctIdx) {
+          btn.classList.add('selected-wrong');
+        }
+      });
+
+      if (Object.keys(userAnswers).length === quizQuestions.length) {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          if (userAnswers[i] === q.correct) score++;
+        });
+        const sumBox = document.getElementById('quizSummary');
+        sumBox.style.display = 'block';
+        document.getElementById('quizScoreTitle').textContent = `Resultado: ${score} de ${quizQuestions.length} respuestas acertadas`;
+        document.getElementById('quizScoreDesc').textContent = score >= 4
+          ? "Demuestras un criterio sólido para identificar riesgos, evitar engaños y utilizar herramientas digitales con responsabilidad."
+          : "Te recomendamos repasar las guías de Prevención del Fraude y Diversificación antes de tomar decisiones con dinero real.";
+      }
+    }
+
+    /* ---------- INITIALIZE APP ---------- */
+    renderSlide();
+    selectTopic('ahorro');
+    updateCalculator();
+    renderFraudCase();
+    setProfile('conservador', null);
+    renderQuiz();
+  </script>
+</body>
+</html>
